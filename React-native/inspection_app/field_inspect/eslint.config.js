@@ -3,6 +3,8 @@ const prettierConfig = require('eslint-config-prettier/flat');
 const importPlugin = require('eslint-plugin-import');
 const unusedImports = require('eslint-plugin-unused-imports');
 
+const architecture = require('./eslint/architecture');
+
 module.exports = [
   // ─── Global ignores ──────────────────────────────────
   {
@@ -21,7 +23,8 @@ module.exports = [
 
   // ─── React Native recommended rules ──────────────────
   ...reactNativeConfig,
-
+  //architecture
+  ...architecture,
   // ─── General application rules ───────────────────────
   {
     name: 'field-inspect/general',
@@ -34,12 +37,21 @@ module.exports = [
     },
 
     settings: {
+      'import/extensions': ['.js', '.jsx', '.ts', '.tsx'],
+
+      'import/parsers': {
+        '@typescript-eslint/parser': ['.ts', '.tsx'],
+      },
+
       'import/resolver': {
         typescript: {
           alwaysTryTypes: true,
           project: './tsconfig.json',
         },
-        node: true,
+
+        node: {
+          extensions: ['.js', '.jsx', '.ts', '.tsx'],
+        },
       },
     },
 
@@ -71,9 +83,9 @@ module.exports = [
       // Import quality
       'import/no-duplicates': 'error',
       'import/no-self-import': 'error',
-      'import/no-cycle': 'warn',
       'import/first': 'error',
       'import/newline-after-import': 'error',
+      'import/no-cycle': 'error',
 
       // Import ordering
       'import/order': [
